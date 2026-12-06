@@ -2,7 +2,7 @@
 
 Abhakbare Themenliste („Tagesthemen“) als OBS-Browserquelle für das Intro in der Vollbild-Cam. Bedienung per Stream Deck über den [Twitch Companion JS server](https://github.com/BombingFritz/Twitch-Companion-JS-server).
 
-> **Schnittstelle und Fahrplan stehen im Server-Repository:** `docs/specs/intro-topics.md` und `docs/FAHRPLAN.md`. Dieses Repository führt keinen eigenen Fahrplan.
+> **Schnittstelle und Fahrplan stehen im Server-Repository:** [Regeln und Endpunkte für Verbraucher](https://github.com/BombingFritz/Twitch-Companion-JS-server/blob/main/docs/VERBRAUCHER.md), Spec [`intro-topics.md`](https://github.com/BombingFritz/Twitch-Companion-JS-server/blob/main/docs/specs/intro-topics.md), Kennung nach [`verbraucher-kennung.md`](https://github.com/BombingFritz/Twitch-Companion-JS-server/blob/main/docs/specs/verbraucher-kennung.md) und `docs/FAHRPLAN.md`. Dieses Repository führt keinen eigenen Fahrplan.
 
 ## Verhalten
 - Klick 1: Thema aktiv (hervorgehoben). Klick 2: erledigt (abgehakt und ausgegraut). Klick 3: nächstes Thema aktiv.
@@ -70,7 +70,7 @@ Die Datei muss die echte `CheckTalk.html` sein (auf GitHub „Download raw file�
 `CheckTalk.html?demo=1` im Browser öffnen. Tasten: N, → oder Leertaste = weiter, B oder ← = zurück, H = ein/aus, R = reset.
 
 ## Daten, Speicherung, Netzwerk
-- Netzwerk: nur eine Verbindung zum eigenen Server unter `localhost` (Server-Sent Events). Keine Verbindungen ins Internet, keine Telemetrie, keine KI- oder Cloud-Dienste.
+- Netzwerk: nur eine Verbindung zum eigenen Server unter `localhost` (Server-Sent Events). Jede Anfrage trägt `client=checktalk&client_version=<Version>`, damit die Webkonsole des Servers das Widget mit Version anzeigt; ältere Server übergehen die Angabe. Keine Verbindungen ins Internet, keine Telemetrie, keine KI- oder Cloud-Dienste.
 - Speicherung: keine. Das Widget nutzt weder `localStorage` noch Cookies; die Themenliste liegt im Server.
 - Berechtigungen: keine Twitch-Scopes, kein Token, kein Zugriff auf `/token`.
 
