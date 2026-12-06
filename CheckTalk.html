@@ -314,7 +314,10 @@
 
 <script>
 'use strict';
-const WIDGET_VERSION = '0.3.0';
+const WIDGET_VERSION = '0.3.1';
+// Kennung an jeder Anfrage an den Server (Server-Spec verbraucher-kennung.md); ältere Server übergehen sie.
+const CLIENT_NAME = 'checktalk';
+const CLIENT_QUERY = `client=${CLIENT_NAME}&client_version=${encodeURIComponent(WIDGET_VERSION)}`;
 
 // ── Einstellungen ──
 // Überschrift, Design und Hintergrund kommen vom Server (Webkonsole, Reiter „Topics“).
@@ -401,7 +404,7 @@ function diagnoseFailure() {
     return `Seite geladen über „${location.protocol}//${location.host}“. In OBS „Lokale Datei“ ausschalten und die Datei als URL file:///C:/… eintragen (neuere OBS-Versionen sperren sonst den Zugriff auf localhost).`;
   }
   // Prüfen, ob der Server überhaupt antwortet (gleiche Adresse, normale Anfrage statt Events)
-  fetch(`${SERVER}/api/topics`, { cache: 'no-store' })
+  fetch(`${SERVER}/api/topics?${CLIENT_QUERY}`, { cache: 'no-store' })
     .then(r => diag(r.ok ? `Server antwortet auf /api/topics, aber der Event-Stream bricht ab (HTTP ${r.status}). Server neu starten?` : `Server antwortet mit HTTP ${r.status} auf ${SERVER}/api/topics.${r.status === 404 ? ' Läuft eine alte Server-Version ohne Intro-Topics?' : ''}${r.status === 403 ? ' Zugriff abgelehnt: Server-Konsole prüfen ([Zugriffsschutz]).' : ''}`))
     .catch(() => diag(`Server nicht erreichbar: ${SERVER}. Läuft der Server, stimmt der Port? Sonst blockiert OBS die Anfrage (Konsole der Quelle über --remote-debugging-port prüfen).`));
   return `Keine Verbindung zu ${SERVER}/api/topics/stream – prüfe …`;
@@ -409,7 +412,7 @@ function diagnoseFailure() {
 
 function connect() {
   diag(`verbinde mit ${SERVER} (Seite: ${location.protocol}//${location.host || ''})`);
-  const source = new EventSource(`${SERVER}/api/topics/stream`);
+  const source = new EventSource(`${SERVER}/api/topics/stream?${CLIENT_QUERY}`);
   source.onopen = () => diag(`verbunden mit ${SERVER}, Ausgabe ${OUTPUT}`, true);
   source.addEventListener('state', ev => {
     try {

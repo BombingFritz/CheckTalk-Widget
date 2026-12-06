@@ -4,6 +4,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach
 
 ## [Unreleased]
 
+## [0.3.1] – 2026-12-06
+### Added
+- Kennung an jeder Anfrage an den Server: `client=checktalk&client_version=<Version>` an `/api/topics/stream` und `/api/topics` (Diagnose). Die Webkonsole des Servers zeigt das Widget damit mit Version an (Server-Spec `verbraucher-kennung.md`, #2). Ältere Server übergehen die Angabe.
+### Changed
+- AGENTS.md: Server- und fremde Widget-Repositories sind nur lesbar; Serverbedarf als Issue nach der Vorlage „Serveranforderung“ (#1).
+
 ## [0.3.0] – 2026-11-13
 ### Added
 - Theme `clean`: nur die Liste als Text, ohne Tafel und Rahmen, weiße Schrift mit dunkler Kontur für gleichmäßigen hellen wie dunklen Hintergrund. Schrift Atkinson Hyperlegible (OFL 1.1, eingebettet). Parameter `plate` (0–100) für eine Tafel mit wählbarer Deckkraft; Standard 0.

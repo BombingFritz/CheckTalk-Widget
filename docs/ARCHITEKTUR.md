@@ -7,7 +7,7 @@ Stream Deck ──POST──> Twitch Companion JS server ──Server-Sent Event
 ```
 
 - **Zustand:** liegt im Server (ADR 0021 im Server-Repository). Das Widget empfängt bei jeder Verbindung und jeder Änderung den ganzen Zustand (Ereignis `state`) und stellt ihn dar. Ältere Stände (`revision`) werden verworfen.
-- **Verbindung:** `EventSource` auf `<server>/api/topics/stream`. Bricht sie ab, blendet das Widget aus; `EventSource` verbindet selbst neu.
+- **Verbindung:** `EventSource` auf `<server>/api/topics/stream?client=checktalk&client_version=<WIDGET_VERSION>` (Kennung nach der Server-Spec `verbraucher-kennung.md`; ältere Server übergehen sie). Bricht sie ab, blendet das Widget aus; `EventSource` verbindet selbst neu.
 - **Anzeige-Einstellungen:** `state.display` (Überschrift, Design, Hintergrund je Ausgabe) kommt vom Server. `applyDisplay()` setzt `data-theme` und `data-background` an `<html>`; die Ausgabe wählt `?output=`. URL-Parameter `theme`, `background` und `title` haben Vorrang, nur für diese Quelle.
 - **Darstellung:** `render(state)` setzt nur `data-status` je Eintrag und die Klasse `visible` an der Bühne (`.stage`, füllt die ganze Quelle); alle Bewegungen sind CSS-Übergänge. Deckend färbt die Bühne die ganze Quelle, damit sie darunterliegende Quellen überdeckt. Die Einträge werden nur neu aufgebaut, wenn sich die Titel ändern, damit laufende Übergänge nicht abbrechen.
 - **Ausblenden:** Den 5-s-Timer führt der Server. `hide_reason: "auto"` ergibt eine langsamere Ausblendung als `"manual"`.
