@@ -2,7 +2,8 @@
 
 ## Vor jeder Änderung
 - Schnittstelle, Verhalten und Fahrplan stehen im Server-Repository `BombingFritz/Twitch-Companion-JS-server`: `docs/specs/intro-topics.md`, `docs/FAHRPLAN.md`, ADR 0021. Dort zuerst lesen und den aktuellen Stand auf GitHub prüfen.
-- Braucht das Widget etwas Neues vom Server (Feld, Ereignis, Endpoint), zuerst die Spec im Server-Repository ändern, nicht hier erfinden.
+- Das Server-Repository und die Repositories anderer Widgets sind für Inhalte nur lesbar: kein Code, keine Spec, keine Doku. Einziger Schreibweg dort ist ein neues Issue oder ein Kommentar in einem passenden Issue.
+- Braucht das Widget etwas Neues vom Server (Feld, Ereignis, Endpoint), im Server-Repository ein Issue nach der Vorlage „Serveranforderung“ anlegen, nicht hier erfinden.
 - Lies `docs/ARCHITEKTUR.md` und `docs/OFFEN.md` in diesem Repository.
 
 ## Konventionen
